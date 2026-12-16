@@ -1,0 +1,47 @@
+{
+  "myBookSource": {
+    "sourceName": "pen4hs",
+    "sourceUrl": "https://www.pen4hs.com",
+    "sourceType": "video",
+    "enable": 1,
+    "weight": "9999",
+    "miniAppVersion": "1.0.0",
+    "lastModifyTime": "1734451200",
+    "searchBook": {
+      "actionID": "searchBook",
+      "parserID": "DOM",
+      "requestInfo": "https://www.pen4hs.com/vodsearch/-------------.html?wd=%@keyWord&page=%@pageIndex",
+      "list": "//div[contains(@class,'module-items')]//a[contains(@class,'module-item')]",
+      "bookName": "//div[contains(@class,'module-item-titlebox')]/a/@title",
+      "author": "//div[contains(@class,'module-item-text')]/text()",
+      "detailUrl": "//div[contains(@class,'module-item-titlebox')]/a/@href",
+      "coverUrl": "//div[contains(@class,'module-item-pic')]/img/@data-src"
+    },
+    "bookDetail": {
+      "actionID": "bookDetail",
+      "parserID": "DOM",
+      "requestInfo": "",
+      "init": "//div[contains(@class,'module-info-introduction')]//text()",
+      "bookName": "//h1/text()",
+      "author": "//div[contains(@class,'module-info-items')]//span[contains(text(),'导演')]/following-sibling::text()",
+      "coverUrl": "//div[contains(@class,'module-item-pic')]/img/@data-src",
+      "bookStatus": "//div[contains(@class,'module-info-items')]//span[contains(text(),'状态')]/following-sibling::text()"
+    },
+    "chapterList": {
+      "actionID": "chapterList",
+      "parserID": "DOM",
+      "requestInfo": "",
+      "list": "//div[contains(@class,'module-play-list')]//a",
+      "title": "//text()",
+      "url": "//@href"
+    },
+    "chapterContent": {
+      "actionID": "chapterContent",
+      "parserID": "DOM",
+      "requestInfo": "",
+      "content": "//div[contains(@class,'module-player')]//text()",
+      "webView": true,
+      "sourceRegex": "(?:\\.m3u8|\\.mp4)"
+    }
+  }
+}
